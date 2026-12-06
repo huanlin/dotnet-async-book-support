@@ -37,8 +37,14 @@ public sealed class NetworkStreamWrapper : IAsyncDisposable
 
             Console.WriteLine("[Wrapper] Preparing to release resources... (asynchronous cleanup begins)");
             await Task.Delay(300).ConfigureAwait(false);
-            await stream.FlushAsync().ConfigureAwait(false);
-            await stream.DisposeAsync().ConfigureAwait(false);
+            try
+            {
+                await stream.FlushAsync().ConfigureAwait(false);
+            }
+            finally
+            {
+                await stream.DisposeAsync().ConfigureAwait(false);
+            }
             Console.WriteLine("[Wrapper] The resource has been released safely and asynchronously");
         }
     }

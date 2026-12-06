@@ -14,6 +14,7 @@ Console.WriteLine($"2 回目の呼び出しの経過時間 (キャッシュか�
 
 public sealed class UserCacheProxy
 {
+    // この例は並行アクセスがないことを前提とする。実務では同期処理やスレッドセーフなキャッシュが必要。
     private readonly Dictionary<int, User> _cache = new();
 
     public ValueTask<User> GetUserAsync(int id)

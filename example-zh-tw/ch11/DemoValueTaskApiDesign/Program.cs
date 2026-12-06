@@ -14,6 +14,7 @@ Console.WriteLine($"第二次呼叫耗時 (從快取): {sw.ElapsedMilliseconds} 
 
 public sealed class UserCacheProxy
 {
+    // 此範例假設沒有併發存取；實務上須使用適當的同步或執行緒安全快取。
     private readonly Dictionary<int, User> _cache = new();
 
     public ValueTask<User> GetUserAsync(int id)

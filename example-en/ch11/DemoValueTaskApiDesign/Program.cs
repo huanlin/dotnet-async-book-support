@@ -14,6 +14,7 @@ Console.WriteLine($"Second call elapsed time (from cache): {sw.ElapsedMillisecon
 
 public sealed class UserCacheProxy
 {
+    // This example assumes no concurrent access; use synchronization or a thread-safe cache in production.
     private readonly Dictionary<int, User> _cache = new();
 
     public ValueTask<User> GetUserAsync(int id)
