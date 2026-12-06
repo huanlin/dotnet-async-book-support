@@ -14,7 +14,7 @@ static async Task DemoAsync()
 {
     Console.WriteLine($"3. 方法內：在 await Task.Yield() 之前，thread id = {Environment.CurrentManagedThreadId}");
 
-    // 強制在這裡切出一個 async boundary，讓呼叫端先繼續執行。
+    // 在這裡建立非同步邊界，讓呼叫端可以繼續執行。
     await Task.Yield();
 
     Console.WriteLine($"4. 方法內：在 await Task.Yield() 之後，thread id = {Environment.CurrentManagedThreadId}");
