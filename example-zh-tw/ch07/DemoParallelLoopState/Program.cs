@@ -50,6 +50,6 @@ void RunParallelLoopWithBreak()
     Console.WriteLine($"迴圈是否已完成? {result.IsCompleted}");
     if (!result.IsCompleted)
     {
-        Console.WriteLine($"迴圈被 Break 中斷，最早發起中斷的迭代索引是: {result.LowestBreakIteration}");
+        Console.WriteLine($"迴圈被 Break 中斷，發出中斷要求的最小迭代索引是: {result.LowestBreakIteration}");
     }
 }

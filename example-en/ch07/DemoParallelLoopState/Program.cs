@@ -60,6 +60,6 @@ void RunParallelLoopWithBreak()
     if (!result.IsCompleted)
     {
         Console.WriteLine(
-            $"The loop was interrupted by Break. The earliest iteration that requested it was: {result.LowestBreakIteration}");
+            $"The loop was interrupted by Break. The smallest iteration index that requested it was: {result.LowestBreakIteration}");
     }
 }
