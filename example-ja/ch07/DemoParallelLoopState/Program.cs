@@ -60,6 +60,6 @@ void RunParallelLoopWithBreak()
     if (!result.IsCompleted)
     {
         Console.WriteLine(
-            $"ループは Break によって中断されました。最初に要求した反復: {result.LowestBreakIteration}");
+            $"ループは Break によって中断されました。要求した反復の最小インデックス: {result.LowestBreakIteration}");
     }
 }
