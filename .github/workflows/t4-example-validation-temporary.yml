@@ -1,0 +1,31 @@
+name: T4 changed example verification (temporary)
+on:
+  push:
+    branches: [scratch/t4-example-validation]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [zh-tw,en,ja]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build and run the five recently revised samples
+        shell: bash
+        run: |
+          set -euo pipefail
+          for sample in ch07/DemoParallelLoopState ch09/DemoTaskYield ch10/DemoFileStream ch11/DemoAsyncDisposablePattern ch11/DemoValueTaskApiDesign; do
+            path="example-${{ matrix.lang }}/$sample"
+            echo "SAMPLE $path"
+            dotnet build "$path" --configuration Release --nologo
+            timeout 90s dotnet run --project "$path" --configuration Release --no-build
+            echo "SMOKE_PASS $path"
+          done
+      - name: Run existing TimeProvider unit tests
+        run: dotnet test "example-${{ matrix.lang }}/ch04/DemoTimeProviderTest" --configuration Release --nologo
