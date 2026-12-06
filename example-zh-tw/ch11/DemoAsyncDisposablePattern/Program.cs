@@ -37,8 +37,14 @@ public sealed class NetworkStreamWrapper : IAsyncDisposable
 
             Console.WriteLine("[Wrapper] 準備釋放資源... (非同步清理開始)");
             await Task.Delay(300).ConfigureAwait(false);
-            await stream.FlushAsync().ConfigureAwait(false);
-            await stream.DisposeAsync().ConfigureAwait(false);
+            try
+            {
+                await stream.FlushAsync().ConfigureAwait(false);
+            }
+            finally
+            {
+                await stream.DisposeAsync().ConfigureAwait(false);
+            }
             Console.WriteLine("[Wrapper] 資源已安全且非同步地釋放");
         }
     }

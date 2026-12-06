@@ -37,8 +37,14 @@ public sealed class NetworkStreamWrapper : IAsyncDisposable
 
             Console.WriteLine("[Wrapper] リソース解放の準備をしています... (非同期クリーンアップ開始)");
             await Task.Delay(300).ConfigureAwait(false);
-            await stream.FlushAsync().ConfigureAwait(false);
-            await stream.DisposeAsync().ConfigureAwait(false);
+            try
+            {
+                await stream.FlushAsync().ConfigureAwait(false);
+            }
+            finally
+            {
+                await stream.DisposeAsync().ConfigureAwait(false);
+            }
             Console.WriteLine("[Wrapper] リソースは安全に非同期で解放されました");
         }
     }
