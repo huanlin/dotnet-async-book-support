@@ -61,7 +61,7 @@ async Task CopyFileWithAsyncStream(string source, string dest)
 
     // Key point 3: backpressure control provided by CopyToAsync
     // It does not read the full 500 MB into RAM at once. Instead it uses a fixed-size buffer, such as 81920 bytes.
-    // Fill the buffer -> pause reading -> write to disk -> wait for the write -> continue reading.
+    // Read a chunk into the buffer -> pause reading -> write to disk -> wait for the write -> continue reading.
     // That keeps memory usage around the fixed buffer size instead of growing linearly with the file.
     
     // We can also pass our own buffer size to CopyToAsync

@@ -14,7 +14,7 @@ static async Task DemoAsync()
 {
     Console.WriteLine($"3. Inside method: before await Task.Yield(), thread id = {Environment.CurrentManagedThreadId}");
 
-    // Force an async boundary here so the caller can continue first.
+    // Create an async boundary here so the caller can continue.
     await Task.Yield();
 
     Console.WriteLine($"4. Inside method: after await Task.Yield(), thread id = {Environment.CurrentManagedThreadId}");
